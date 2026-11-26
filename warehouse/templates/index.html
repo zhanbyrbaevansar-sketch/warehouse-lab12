@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Қойма жүйесі</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            margin: 40px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #1e293b;
+            color: white;
+        }
+        .danger {
+            color: red;
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Қоймадағы тауар қалдығы</h1>
+
+    <h2>Тауар қосу</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Тіркеу</button>
+    </form>
+
+    <h2>Тауарлар тізімі</h2>
+
+    <table>
+        <tr>
+            <th>Тауар атауы</th>
+            <th>Саны</th>
+            <th>Ең аз қор</th>
+            <th>Мәртебесі</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.min_quantity }}</td>
+            <td>
+                {% if product.low_stock %}
+                    <span class="danger">Қор аз</span>
+                {% else %}
+                    <span class="success">Жеткілікті</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>
